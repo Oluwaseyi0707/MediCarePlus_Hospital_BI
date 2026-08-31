@@ -12,7 +12,7 @@
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 1. [Project Overview](#1-project-overview)
 2. [Tech Stack](#2-tech-stack)
@@ -139,6 +139,16 @@ Highlights: MoM revenue with LAG, YoY comparison, patient retention
 with LEAD, top diagnosis per department with ROW_NUMBER(),
 doctor quartile ranking with NTILE().
 
+## Project Structure
+
+All advanced queries, triggers, and supporting scripts used in building the MediCarePlus Hospital BI dashboards are organized inside the **`MediCarePlus-Hospital-BI queries`** folder.  
+
+This folder contains: 
+- **SQL Queries** – creation and insertion of tables, triggers, functions, indexes, schemas, data warehouse, stored procedures, and advanced data transformations  
+- **Supporting Scripts** – additional logic for relationships, refresh handling, and calculated tables  
+
+For full details, explore the folder directly in the repository.
+
 ---
 
 ## 7. Data Validation
@@ -179,22 +189,162 @@ All 20+ DAX measures centralized in a `_Measures` table.
 | Operational & Financial | Finance/Ops | Collected $243.53M · Outstanding $71.36M · Avg Appts/Doctor 44.44 · Avg Bill $31.49K |
 | Billing Detail | Finance | Full scrollable transaction table with conditional formatting |
 
-**Notable DAX:**
-```dax
-Revenue MoM % =
-VAR PM = CALCULATE([Total Revenue], PREVIOUSMONTH('Date Table'[Date]))
-VAR MoM = DIVIDE([Total Revenue], PM) - 1
-RETURN IF(ISBLANK(PM), "No prior month",
-       IF(MoM > 0, "▲ ", "▼ ") & FORMAT(MoM, "0.0%"))
+## Home
+![Home](MedCarePlus%20Images/Home.png)
 
-Revenue by Department =
-CALCULATE(
-    SUM(FactBilling[total_amount]),
-    USERELATIONSHIP(FactBilling[appointment_id], FactAppointments[appointment_id])
-)
-```
+
+## Executive Dashboard
+![Executive Overview](MedCarePlus%20Images/Executive%20Overview.png)
+---
+
+## Insights
+- **Revenue Growth:** Total revenue is **$314.89M**, showing a **34.6% increase vs last year**, but a sharp drop compared to the previous month.  
+- **Appointments:** 8K appointments, also up **35.2% vs last year**, but monthly performance is inconsistent.  
+- **Collection Rate:** At **77.34%**, collections are strong but still leave a significant gap (over $70M outstanding).  
+- **Revenue per Appointment:** Average revenue per appointment is **$39.36K**, indicating high-value services.  
+- **Monthly Trends:** Revenue and appointments peak in Q1 (Jan–Mar) but decline steadily in Q3 and Q4.  
+- **Departmental Activity:** Orthopedics, Radiology, and Neurology lead in appointment volumes, while Dermatology and Cardiology are slightly lower.  
+- **Payment Status:** Majority of revenue is collected, but **Pending ($30.63M)** and **Overdue ($15.25M)** balances highlight inefficiencies.  
 
 ---
+
+## Recommendations
+- **Stabilize Monthly Performance:** Investigate why revenue and appointments drop after mid-year; consider seasonal campaigns or patient outreach.  
+- **Improve Collections:** Target overdue and pending balances with stricter follow-up policies and flexible payment options.  
+- **Departmental Strategy:** Expand capacity in high-demand departments (Orthopedics, Radiology) while promoting underutilized ones (Dermatology, Cardiology).  
+- **Revenue Optimization:** Monitor high-value appointments to ensure sustainability; diversify services to reduce reliance on a few departments.  
+- **Forecasting:** Use Q1 trends to set realistic targets and prepare interventions for Q3/Q4 declines.  
+
+ 
+## Clinical Insights
+![Clinical Insights](MedCarePlus%20Images/Clinical%20Insights.png)
+---
+
+## Insights
+- **Medical Records:** Total of **8K**, showing a **36% increase vs last year**, but a drop compared to the previous month.  
+- **Prescriptions:** **9K total**, up **36.8% vs last year**, maintaining a strong correlation with medical records.  
+- **Follow-up Rate:** At **39.85%**, indicating that less than half of patients return for follow-up visits.  
+- **Top Diagnoses:** Migraine, UTI, and GERD dominate, suggesting recurring outpatient conditions.  
+- **Monthly Trend:** Medical records peak early in the year (Jan–Mar) and decline steadily toward year-end.  
+- **Doctor Performance:** Most doctors maintain consistent prescription-to-record ratios, but follow-up rates vary between **36–45%**, showing room for improvement.  
+- **Medication Insights:** Omeprazole, Atorvastatin, and Ibuprofen are the most prescribed drugs, reflecting common chronic and pain-related conditions.
+
+---
+
+## Recommendations
+- **Enhance Follow-up Engagement:** Implement automated reminders and patient education to improve follow-up rates.  
+- **Preventive Care Focus:** Develop targeted programs for top diagnoses (Migraine, UTI, GERD) to reduce recurrence.  
+- **Prescription Monitoring:** Track prescription patterns to ensure balanced medication use and avoid over-prescription.  
+- **Doctor Performance Optimization:** Share best practices among doctors with higher follow-up rates (e.g., Bello, Ajayi).  
+- **Seasonal Planning:** Prepare for lower patient volumes in later months through outreach and health awareness campaigns.
+
+
+## Operation & Financials 
+![Operation & Financials](MedCarePlus%20Images/Operational%20&%20Financial.png)
+
+## Insights
+- **Amount Collected:** A total of **$243.53M** has been collected, showing strong financial performance.  
+- **Outstanding Balance:** **$71.36M** remains unpaid, indicating potential collection inefficiencies.  
+- **Average Appointments per Doctor:** **44.44**, suggesting balanced workload distribution.  
+- **Average Bill Amount:** **$31.49K**, consistent across departments.  
+- **Revenue by Payment Method:** Majority of revenue is **Paid ($221.07M)**, but **Pending ($30.63M)** and **Overdue ($15.25M)** balances remain significant.  
+- **Outstanding Balance Breakdown:** Pending and Overdue statuses together account for **64%** of total outstanding balances.  
+- **Departmental Revenue:** Orthopedics, Neurology, and Radiology lead with over **$26M** each, while General Medicine contributes the least.  
+- **Doctor Performance:** Top 5 doctors (Kehinde, Esther, Bassey, Ngozi, Sade) handle the highest appointment volumes.  
+- **Patient Engagement:** Several patients have multiple visits (5 each), showing strong retention among recurring cases.
+
+---
+
+## Recommendations
+- **Improve Collections:** Prioritize follow-up on pending and overdue payments to reduce outstanding balances.  
+- **Review Waiver Policies:** Waived payments total **$10.47M** — assess criteria to minimize unnecessary revenue loss.  
+- **Departmental Optimization:** Support lower-performing departments (General Medicine, ENT) with targeted service promotions.  
+- **Doctor Incentives:** Recognize top-performing doctors and encourage knowledge sharing to improve overall efficiency.  
+- **Patient Retention Programs:** Leverage recurring patient data to design loyalty or preventive care programs.  
+- **Financial Forecasting:** Use payment trends to refine revenue projections and strengthen cash flow management.
+
+
+
+## Billing Details
+![Billing Details](MedCarePlus%20Images/Billing%20Detail.png)
+
+
+## Insights
+- **Payment Status Distribution:** Many records show **Pending, Overdue, or Waived** statuses, with little to no payments recorded.  
+- **Outstanding Amounts:** Several high-value bills (up to **$68,500**) remain unpaid, creating significant financial risk.  
+- **Time Spread:** Billing dates range from **2023 to 2026**, showing long-term accumulation of unpaid balances.  
+- **Zero Payments:** All entries currently show **$0 amount paid**, highlighting inefficiencies in collection processes.  
+- **Waived Bills:** Multiple waived entries reduce overall revenue and may indicate lenient policies.  
+
+---
+
+## Recommendations
+- **Strengthen Collections:** Implement stricter follow-up procedures for overdue and pending bills.  
+- **Policy Review:** Reassess waiver policies to minimize unnecessary revenue loss.  
+- **Automation:** Introduce automated billing reminders and alerts to patients.  
+- **Audit & Compliance:** Regularly audit billing records to ensure accuracy and accountability.  
+- **Trend Analysis:** Use historical billing data to identify recurring payment issues and address root causes.
+
+
+## Notable DAX Measures
+
+## Core KPIs
+```dax
+Total Revenue =
+SUM(FactBilling[total_amount])
+
+Amount Collected =
+SUM(FactBilling[amount_paid])
+
+Collection Rate % =
+DIVIDE([Amount Collected], [Total Revenue], 0)
+
+Outstanding Balance =
+[Total Revenue] - [Amount Collected]
+
+Average Bill Amount =
+AVERAGE(FactBilling[total_amount])
+
+Average Revenue per Appointment =
+DIVIDE([Total Revenue], [Total Appointments], 0)
+
+```
+## Clinical KPIs
+```dax
+Follow-Up Cases =
+CALCULATE(
+    COUNTROWS(FactMedicalRecords),
+    FactMedicalRecords[follow_up_required] = TRUE()
+)
+
+Follow-Up Rate % =
+DIVIDE([Follow-Up Cases], [Total Medical Records], 0)
+
+Avg Prescriptions per Medical Record =
+DIVIDE([Total Prescriptions], [Total Medical Records], 0)
+
+```
+## Time Intelligence
+```dax
+Revenue YoY % =
+VAR SPLY = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('Date Table'[Date]))
+VAR YoY = DIVIDE([Total Revenue], SPLY) - 1
+RETURN IF(YoY > 0, "▲ ", "▼ ") & FORMAT(YoY, "0.0%")
+
+Appointments MoM % =
+VAR PM = CALCULATE([Total Appointments], PREVIOUSMONTH('Date Table'[Date]))
+VAR MoM = DIVIDE([Total Appointments], PM) - 1
+RETURN IF(ISBLANK(PM), "No prior month",
+       IF(MoM > 0, "▲ ", "▼ ") & FORMAT(MoM, "0.0%"))
+```
+## Supporting Calculations for HomePage
+```dax
+Age =
+DATEDIFF(DimPatients[date_of_birth], TODAY(), YEAR)
+
+Last Refresh =
+"Data as at " & FORMAT(NOW(), "DD MMMM YYYY, hh:MM AM/PM")
+```
 
 ## 10. Key Findings
 
@@ -215,12 +365,16 @@ CALCULATE(
 3. Investigate H2 revenue decline (Mar $31.15M → Dec $21.76M)
 4. Review follow-up clinic capacity — 39.85% rate is significant
 
+
 ---
 
 ## 11. Author
 
 Akitoye MIchael Oluwaseyi
-Statistics Graduate · Lagos State, Nigeria
+
+Lagos State, Nigeria
+### Contact
+For any questions or suggestions, please contact akitoyemichael8@gmail.com or +2349078402128.
 
 *Advanced Analytics and Business Intelligence Assessment*
 
